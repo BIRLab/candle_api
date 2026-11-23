@@ -40,6 +40,8 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU")
     target_compile_options(candle_api PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endif()
 
-if (CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
+if (CMAKE_C_COMPILER_ID STREQUAL "MSVC")
+    # TinyCThread replaces C11 threads, not the atomics used here.
+    set_target_properties(candle_api PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
     target_compile_options(candle_api PRIVATE /experimental:c11atomics)
 endif()
